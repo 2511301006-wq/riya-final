@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Write and publish your article on NexusPolitik — the intersection of science and global politics.">
+    <title>Write Article — NexusPolitik</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="particle-canvas"></canvas>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo" id="nav-logo">
+                <div class="logo-icon"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="url(#lg)" stroke-width="2"/><ellipse cx="20" cy="20" rx="18" ry="8" stroke="url(#lg)" stroke-width="1.5" transform="rotate(30 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="8" stroke="url(#lg)" stroke-width="1.5" transform="rotate(-30 20 20)"/><circle cx="20" cy="20" r="3" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#7b61ff"/></linearGradient></defs></svg></div>
+                <span class="logo-text">Nexus<span class="logo-accent">Politik</span></span>
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="explore.html" class="nav-link">Explore</a>
+                <a href="write.html" class="nav-link active">Write</a>
+                <a href="about.html" class="nav-link">About</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-hamburger" id="btn-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <span class="section-tag">Create</span>
+                <h1 class="page-title">Write an Article</h1>
+                <p class="page-subtitle">Share your insights on futuristic science and global politics</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="write-section" id="write-section">
+        <div class="container container-narrow">
+            <form class="write-form" id="write-form">
+                <div class="form-group">
+                    <label for="write-title">Title</label>
+                    <input type="text" id="write-title" placeholder="Enter a compelling title..." required maxlength="120">
+                    <span class="char-count"><span id="title-count">0</span>/120</span>
+                </div>
+                <div class="form-group">
+                    <label for="write-excerpt">Excerpt</label>
+                    <textarea id="write-excerpt" placeholder="Write a brief summary of your article..." required maxlength="300" rows="3"></textarea>
+                    <span class="char-count"><span id="excerpt-count">0</span>/300</span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="write-author">Author Name</label>
+                        <input type="text" id="write-author" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="write-category">Category</label>
+                        <select id="write-category" required>
+                            <option value="">Select a category</option>
+                            <option value="antigravity-diplomacy">Antigravity & Diplomacy</option>
+                            <option value="quantum-geopolitics">Quantum Geopolitics</option>
+                            <option value="space-governance">Space Governance</option>
+                            <option value="ai-warfare">AI & Warfare Ethics</option>
+                            <option value="climate-tech">Climate Tech Politics</option>
+                            <option value="biotech-policy">Biotech & Policy</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="write-tags">Tags (comma-separated)</label>
+                    <input type="text" id="write-tags" placeholder="e.g., antigravity, UN, space treaty">
+                </div>
+                <div class="form-group">
+                    <label>Article Content</label>
+                    <div class="editor-toolbar" id="editor-toolbar">
+                        <button type="button" class="toolbar-btn" data-action="bold" title="Bold"><b>B</b></button>
+                        <button type="button" class="toolbar-btn" data-action="italic" title="Italic"><i>I</i></button>
+                        <button type="button" class="toolbar-btn" data-action="heading" title="Heading">H</button>
+                        <div class="toolbar-divider"></div>
+                        <button type="button" class="toolbar-btn" data-action="quote" title="Quote">❝</button>
+                        <button type="button" class="toolbar-btn" data-action="list" title="List">☰</button>
+                        <button type="button" class="toolbar-btn" data-action="link" title="Link">🔗</button>
+                    </div>
+                    <textarea id="write-content" placeholder="Write your article content here...&#10;&#10;Use the toolbar above for formatting or write in plain text.&#10;Paragraphs are separated by blank lines." required rows="18"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-glass" id="btn-preview">Preview</button>
+                    <button type="submit" class="btn-primary btn-large" id="btn-publish">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        Publish Article
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Preview Modal -->
+    <div class="preview-modal" id="preview-modal">
+        <div class="preview-modal-content">
+            <div class="preview-header">
+                <h2>Article Preview</h2>
+                <button class="preview-close" id="preview-close">&times;</button>
+            </div>
+            <div class="preview-body" id="preview-body"></div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast" id="toast">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span id="toast-message">Article published successfully!</span>
+    </div>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 NexusPolitik. All rights reserved.</p></div>
+        </div>
+    </footer>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
